@@ -1,4 +1,8 @@
-import { adcToInvertedPercent, adcToPercent } from "@/features/telemetry/utils"
+import {
+  adcToInvertedPercent,
+  adcToPercent,
+  soilAdcToMoisturePercent,
+} from "@/features/telemetry/utils"
 import { formatTemperature } from "@/lib/utils"
 
 import type { EventMetadata } from "./types"
@@ -19,6 +23,10 @@ export function formatEventTemperature(value: unknown): string {
 
 export function formatEventHumidity(value: unknown): string {
   return isNumber(value) ? `${value}%` : "-"
+}
+
+export function formatEventSoilMoisture(value: unknown): string {
+  return isNumber(value) ? `${soilAdcToMoisturePercent(value)}%` : "-"
 }
 
 export function formatEventAdcPercent(value: unknown): string {

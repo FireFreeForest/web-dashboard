@@ -8,6 +8,11 @@ export function adcToInvertedPercent(value: number): number {
   return 100 - adcToPercent(value)
 }
 
+// Soil sensor ADC rises as soil gets drier, so moisture is the inverted percent.
+export function soilAdcToMoisturePercent(value: number): number {
+  return adcToInvertedPercent(value)
+}
+
 type SeriesTimeRow = {
   bucket_start?: string
   recorded_at?: string

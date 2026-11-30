@@ -13,7 +13,11 @@ import type {
   EnvironmentTelemetry,
   FireTelemetry,
 } from "@/features/telemetry/types"
-import { adcToInvertedPercent, adcToPercent } from "@/features/telemetry/utils"
+import {
+  adcToInvertedPercent,
+  adcToPercent,
+  soilAdcToMoisturePercent,
+} from "@/features/telemetry/utils"
 import { cn, formatTemperature } from "@/lib/utils"
 
 const groupLabelClassName =
@@ -64,7 +68,9 @@ export function NodeLiveTelemetryCard({
           icon={Plant01Icon}
           label="Kelembapan Tanah"
           value={
-            environment ? `${adcToPercent(environment.soil_moisture)}%` : "-"
+            environment
+              ? `${soilAdcToMoisturePercent(environment.soil_moisture)}%`
+              : "-"
           }
           className="bg-emerald-500/10 lg:col-span-1 lg:col-start-3 lg:row-start-2"
           iconClassName="text-emerald-600 dark:text-emerald-400"

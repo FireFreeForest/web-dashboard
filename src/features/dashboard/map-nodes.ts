@@ -6,7 +6,11 @@ import {
   useAllDevices,
 } from "@/features/devices/queries"
 import type { Device, DeviceStatusDetail } from "@/features/devices/types"
-import { adcToInvertedPercent, adcToPercent } from "@/features/telemetry/utils"
+import {
+  adcToInvertedPercent,
+  adcToPercent,
+  soilAdcToMoisturePercent,
+} from "@/features/telemetry/utils"
 import type { MapNode } from "@/lib/nodes"
 
 type DeviceWithCoordinates = Device & {
@@ -48,7 +52,7 @@ export function toMapNode(
       temperatureC: environment?.temperature ?? null,
       humidityPct: environment?.humidity ?? null,
       soilMoisturePct: environment
-        ? adcToPercent(environment.soil_moisture)
+        ? soilAdcToMoisturePercent(environment.soil_moisture)
         : null,
     },
     fire: {
