@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/empty"
 import {
   formatEventAdcPercent,
+  formatEventSoilMoisture,
   formatEventBattery,
   formatEventFlameLevel,
   formatEventHumidity,
@@ -68,7 +69,7 @@ export function EventMetadataCard({ event }: { event: EventDetail }) {
                 <MetricTile
                   icon={Plant01Icon}
                   label="Kelembapan Tanah"
-                  value={formatEventAdcPercent(metadata.soil_moisture)}
+                  value={formatEventSoilMoisture(metadata.soil_moisture)}
                   className="bg-emerald-500/10"
                   iconClassName="text-emerald-600 dark:text-emerald-400"
                 />

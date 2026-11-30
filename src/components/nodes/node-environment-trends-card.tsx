@@ -10,7 +10,10 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart"
 import { useEnvironmentTelemetryAggregate } from "@/features/telemetry/queries"
-import { adcToPercent, seriesPointTime } from "@/features/telemetry/utils"
+import {
+  seriesPointTime,
+  soilAdcToMoisturePercent,
+} from "@/features/telemetry/utils"
 
 import { NodeTrendCard } from "./node-trend-card"
 import { formatTrendTime, formatTrendTooltipLabel } from "./node-trends-data"
@@ -53,7 +56,7 @@ export function NodeEnvironmentTrendsCard({
         time: seriesPointTime(row),
         temperature: row.temperature,
         humidity: row.humidity,
-        soil: adcToPercent(row.soil_moisture),
+        soil: soilAdcToMoisturePercent(row.soil_moisture),
       }))
       .filter((point) => Number.isFinite(point.time))
   }, [query.data])
